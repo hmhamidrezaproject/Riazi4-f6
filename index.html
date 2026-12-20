@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فصل ششم ریاضی چهارم | شکل‌های هندسی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8ee; --ink:#2b2d42; --pink:#ff5d8f; --blue:#2f80ed; --green:#27ae60; --yellow:#ffc233; --purple:#7c4dff; --orange:#ff8a3d;
+  --card:#ffffff; --soft:#f1f5ff; --shadow:0 8px 24px rgba(43,45,66,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn','Tahoma',sans-serif;line-height:2;font-size:17px;overflow-x:hidden}
+h1,h2,h3{margin:0;line-height:1.5}
+.wrap{max-width:980px;margin:auto;padding:0 16px}
+
+/* progress + stars */
+#bar{position:fixed;top:0;right:0;height:5px;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--blue));z-index:99}
+#stars{position:fixed;left:12px;top:12px;background:#fff;border-radius:30px;padding:2px 14px;box-shadow:var(--shadow);z-index:99;font-weight:800;font-size:15px}
+#stars b{display:inline-block;transition:transform .3s}
+#stars.pop b{transform:scale(1.6)}
+
+/* hero */
+header{position:relative;text-align:center;padding:70px 16px 60px;background:linear-gradient(135deg,#7c4dff,#2f80ed 55%,#17c3b2);color:#fff;overflow:hidden;border-radius:0 0 50% 50%/0 0 40px 40px}
+header h1{font-size:clamp(30px,6vw,52px);font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+header p{font-size:19px;margin:10px auto 22px;max-width:620px;opacity:.95}
+.btn{display:inline-block;border:0;background:var(--yellow);color:#3b2a00;font:inherit;font-weight:800;padding:8px 26px;border-radius:40px;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #d99a00;transition:.15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d99a00}
+.btn.sm{padding:2px 16px;font-size:15px}
+.btn.blue{background:#cfe3ff;color:#0d3b7a;box-shadow:0 5px 0 #98bff0}
+.float{position:absolute;opacity:.28;animation:fl 9s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(25deg)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,248,238,.95);backdrop-filter:blur(6px);padding:8px 8px 6px;margin-top:-22px;overflow-x:auto;white-space:nowrap;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+nav a{display:inline-block;margin:2px 3px;padding:0 13px;border-radius:30px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;border:2px solid #eee;transition:.2s}
+nav a:hover,nav a.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+
+section{margin:44px 0}
+.title{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.title .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;color:#fff;box-shadow:var(--shadow);flex:none}
+.title h2{font-size:26px;font-weight:800}
+.card{background:var(--card);border-radius:22px;padding:18px 22px;box-shadow:var(--shadow);margin:14px 0}
+.def{border-right:6px solid var(--blue);background:#eaf2ff}
+.imp{border-right:6px solid var(--pink);background:#fff0f5}
+.tip{border-right:6px solid var(--green);background:#eafaf0}
+.card h3{font-size:19px;margin-bottom:4px}
+.tag{display:inline-block;background:var(--pink);color:#fff;font-size:13px;padding:0 10px;border-radius:20px;margin-left:6px;font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+.lab{font-family:inherit;font-weight:800}
+input[type=range]{width:100%;accent-color:var(--purple)}
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.ctl label{min-width:90px;font-weight:600}
+.big{font-size:22px;font-weight:800;text-align:center;color:var(--purple)}
+.lab-play{background:linear-gradient(135deg,#fff,#f4efff);border:2px dashed var(--purple)}
+.badge{display:inline-block;padding:0 12px;border-radius:12px;color:#fff;font-weight:800;margin:0 3px}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+
+/* shape explorer */
+.shapes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.shapes button{border:3px solid #e5e5ef;background:#fff;border-radius:16px;padding:6px 10px;cursor:pointer;font:inherit;font-weight:600;transition:.2s}
+.shapes button.on{border-color:var(--purple);background:#f1eaff;transform:scale(1.07)}
+.props div{display:flex;justify-content:space-between;padding:2px 10px;border-radius:10px;margin:3px 0;background:#f6f6fb;font-size:16px}
+.props .y{background:#e1f7e8}.props .y span:last-child{color:var(--green)}
+.props .n span:last-child{color:#bbb}
+.tree{display:grid;gap:8px;justify-items:center;text-align:center}
+.tree .row{display:flex;gap:30px;justify-content:center;align-items:center;flex-wrap:wrap}
+.node{padding:2px 20px;border-radius:14px;color:#fff;font-weight:800;animation:pulse 3s infinite}
+.arrow{color:#888;font-size:14px}
+@keyframes pulse{50%{transform:scale(1.07)}}
+
+/* grid */
+#gridbox{display:grid;gap:2px;justify-content:center;margin:10px auto}
+#gridbox i{width:26px;height:26px;background:#cfe3ff;border-radius:4px;animation:pop .35s both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* exercises */
+details{background:#fff;border-radius:16px;margin:8px 0;box-shadow:var(--shadow);overflow:hidden}
+summary{cursor:pointer;padding:6px 18px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+summary::before{content:'❓';transition:.3s}
+details[open] summary::before{content:'✅'}
+details[open] summary{background:#eafaf0}
+details .ans{padding:6px 20px 12px;border-top:2px dashed #cfe9d8;animation:slide .4s}
+@keyframes slide{from{opacity:0;transform:translateY(-8px)}}
+.ans b{color:var(--pink)}
+.pg{background:var(--purple);color:#fff;border-radius:14px;padding:0 14px;display:inline-block;margin:18px 0 4px;font-weight:800}
+.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800;color:#c2185b;font-size:18px}
+
+/* quiz */
+#quiz .opt{display:block;width:100%;text-align:right;margin:8px 0;padding:6px 16px;border-radius:14px;border:3px solid #e3e3f0;background:#fff;cursor:pointer;font:inherit;transition:.2s}
+#quiz .opt:hover{border-color:var(--blue);transform:translateX(-4px)}
+#quiz .opt.ok{background:#d9f7e3;border-color:var(--green)}
+#quiz .opt.no{background:#ffe0e6;border-color:var(--pink);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+.pbar{height:12px;background:#e7e7f2;border-radius:10px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--yellow));transition:.5s}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:200;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+/* formulas */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.fcard{border-radius:20px;padding:14px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:.3s}
+.fcard:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.fcard .eq{color:#fff;font-size:20px}
+footer{text-align:center;padding:30px 10px 50px;color:#777;font-size:14px}
+.gamebox input[type=number]{width:90px;font:inherit;padding:2px 8px;border-radius:10px;border:2px solid #ccc;text-align:center}
+.pill{display:inline-block;border-radius:30px;padding:0 14px;margin:2px;background:#f0f0fa;font-weight:600}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stars">⭐ ستاره‌ها: <b id="starN">۰</b></div>
+
+<header>
+  <span class="float" style="top:10%;right:8%;font-size:60px">△</span>
+  <span class="float" style="top:55%;right:20%;font-size:46px;animation-delay:-3s">▱</span>
+  <span class="float" style="top:15%;left:12%;font-size:56px;animation-delay:-5s">◇</span>
+  <span class="float" style="top:60%;left:8%;font-size:64px;animation-delay:-2s">□</span>
+  <span class="float" style="top:35%;left:42%;font-size:40px;animation-delay:-6s">⏢</span>
+  <div style="font-size:24px;font-weight:800;margin-bottom:14px;text-shadow:0 2px 0 rgba(0,0,0,.15)">به نام خداوند بخشنده مهربان</div>
+  <div style="display:inline-block;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.4);border-radius:20px;padding:8px 26px;margin-bottom:18px;font-size:16px;line-height:2;text-align:right">
+    <div><b>دانشجو:</b> سیدحمیدرضا موسوی</div>
+    <div><b>استاد راهنما:</b> استاد مقصودی</div>
+    <div><b>نام درس:</b> آموزش ریاضی (فصل ششم ریاضی چهارم دبستان)</div>
+  </div>
+  <div style="font-size:15px;opacity:.9">ریاضی پایهٔ چهارم ابتدایی</div>
+  <h1>📐 فصل ششم: شکل‌های هندسی</h1>
+  <p>با هم عمود و موازی را می‌شناسیم، چهارضلعی‌ها را کشف می‌کنیم و مساحت مثلث و متوازی‌الاضلاع را با بازی یاد می‌گیریم!</p>
+  <a class="btn" href="#s1">🚀 شروع ماجراجویی</a>
+</header>
+
+<nav id="nav">
+  <a href="#s1">عمود</a><a href="#s2">موازی</a><a href="#s3">زاویه‌ها</a><a href="#s4">چهارضلعی‌ها</a>
+  <a href="#s5">محیط و مساحت</a><a href="#s6">متوازی‌الاضلاع</a><a href="#s7">مثلث</a>
+  <a href="#s8">تمرین کتاب</a><a href="#s9">آزمونک</a><a href="#s10">جمع‌بندی</a>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 PERPENDICULAR -->
+<section id="s1" class="reveal">
+  <div class="title"><div class="ic" style="background:var(--pink)">⊥</div><h2>۱) خط‌های عمود</h2></div>
+  <div class="card def">
+    <h3>📘 تعریف</h3>
+    هر گاه دو خط یکدیگر را قطع کنند و با هم <b>زاویهٔ راست (۹۰ درجه)</b> بسازند، می‌گوییم آن دو خط <b>بر هم عمودند</b>. علامت زاویهٔ راست را به شکل ▫ می‌کشیم.
+  </div>
+  <div class="card lab-play">
+    <h3>🎮 آزمایشگاه: خط آبی را بچرخان تا بر خط قرمز عمود شود</h3>
+    <svg id="perpSvg" viewBox="0 0 320 220" width="360"></svg>
+    <div class="ctl"><label>چرخش:</label><input type="range" id="perpR" min="20" max="160" value="50"></div>
+    <div class="big" id="perpT"></div>
+  </div>
+  <div class="grid2">
+    <div class="card tip"><h3>🔎 با گونیا بررسی کن</h3>اگر دو خط یکدیگر را قطع نکرده‌اند، آن‌ها را ادامه می‌دهیم تا همدیگر را ببُرند؛ بعد گوشهٔ گونیا را روی محل برخورد می‌گذاریم. اگر دو ضلع گونیا روی خط‌ها بنشینند، خط‌ها عمودند.</div>
+    <div class="card imp"><h3>⭐ نکته‌های مهم</h3>
+      ✔ از یک نقطه روی یک خط (یا خارج آن) <b>فقط یک</b> خط عمود می‌توان رسم کرد.<br>
+      ✔ بر یک خط <b>بی‌نهایت</b> خط عمود می‌توان رسم کرد.</div>
+  </div>
+  <div class="card">
+    <h3>✏️ رسم خط عمود از یک نقطه با گونیا</h3>
+    <ol style="margin:0">
+      <li>یکی از ضلع‌های زاویهٔ راست گونیا را روی خط می‌گذاریم.</li>
+      <li>گونیا را می‌لغزانیم تا ضلع دیگرِ زاویهٔ راست به نقطه برسد.</li>
+      <li>در امتداد آن ضلع خط را می‌کشیم. تمام!</li>
+    </ol>
+    <svg viewBox="0 0 360 150" width="380" id="squareAnim">
+      <line x1="10" y1="120" x2="350" y2="120" stroke="#e53935" stroke-width="4"/>
+      <circle cx="190" cy="30" r="6" fill="#7c4dff"/><text x="200" y="26" class="lab" font-size="16" fill="#7c4dff">الف</text>
+      <g id="sq"><polygon points="0,120 110,120 0,50" fill="#2f80ed" opacity=".85" stroke="#0d3b7a" stroke-width="2"/>
+        <rect x="0" y="108" width="12" height="12" fill="none" stroke="#fff" stroke-width="2"/></g>
+      <line id="perpLine" x1="190" y1="30" x2="190" y2="120" stroke="#27ae60" stroke-width="4" stroke-dasharray="90" stroke-dashoffset="90"/>
+    </svg>
+    <div style="text-align:center"><button class="btn sm" onclick="playSquare()">▶ پخش انیمیشن</button></div>
+  </div>
+</section>
+
+<!-- 2 PARALLEL -->
+<section id="s2" class="reveal">
+  <div class="title"><div class="ic" style="background:var(--blue)">∥</div><h2>۲) خط‌های موازی</h2></div>
+  <div class="card def"><h3>📘 تعریف</h3>
+  دو خطی که فاصلهٔ آن‌ها از هم در <b>همهٔ نقطه‌ها یکسان</b> است و هر چه ادامه دهیم <b>هرگز همدیگر را قطع نمی‌کنند</b>، با هم موازی‌اند.</div>
+  <div class="card lab-play">
+    <h3>🎞 فاصلهٔ دو خط موازی همیشه ثابت است</h3>
+    <svg viewBox="0 0 400 130" width="440">
+      <line x1="10" y1="30" x2="390" y2="30" stroke="#2f80ed" stroke-width="5"/>
+      <line x1="10" y1="100" x2="390" y2="100" stroke="#2f80ed" stroke-width="5"/>
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;300 0;0 0" dur="6s" repeatCount="indefinite"/>
+        <line x1="50" y1="32" x2="50" y2="98" stroke="#ff5d8f" stroke-width="4"/>
+        <polygon points="45,40 55,40 50,30" fill="#ff5d8f"/><polygon points="45,90 55,90 50,100" fill="#ff5d8f"/>
+        <rect x="50" y="86" width="10" height="10" fill="none" stroke="#ff5d8f" stroke-width="2"/>
+        <text x="62" y="70" class="lab" fill="#ff5d8f" font-size="15">فاصله ثابت!</text></g>
+    </svg>
+  </div>
+  <div class="grid2">
+    <div class="card imp"><h3>⭐ ویژگی‌های مهم</h3>
+      ۱) اگر خطی بر یکی از دو خط موازی عمود باشد، بر دیگری هم عمود است.<br>
+      ۲) دو خطی که بر یک خط عمودند، با هم <b>موازی‌اند</b>.<br>
+      ۳) فاصلهٔ دو خط موازی هرگز تغییر نمی‌کند.</div>
+    <div class="card tip"><h3>🧠 چگونه بفهمیم موازی‌اند؟</h3>اگر خط سومی هر دو را با زاویه‌های <b>مساوی</b> قطع کند (مثلاً هر سه زاویه ۴۵°)، آن دو خط موازی‌اند. با دو گونیا هم می‌شود موازی کشید: هر دو خط را با یک گوشهٔ گونیا بسازید.</div>
+  </div>
+</section>
+
+<!-- 3 ANGLES -->
+<section id="s3" class="reveal">
+  <div class="title"><div class="ic" style="background:var(--orange)">∠</div><h2>۳) خط مورب و زاویه‌ها</h2></div>
+  <div class="card def"><h3>📘 قانون طلایی</h3>
+  هر گاه خطی (مورب) دو خط موازی را قطع کند، <b>همهٔ زاویه‌های تند با هم برابرند</b> و <b>همهٔ زاویه‌های باز هم با هم برابرند</b>. جمع یک زاویهٔ تند و یک زاویهٔ باز کنارش همیشه <b>۱۸۰°</b> است.</div>
+  <div class="card lab-play">
+    <h3>🎮 زاویهٔ خط مورب را تغییر بده</h3>
+    <svg id="trSvg" viewBox="0 0 460 260" width="520"></svg>
+    <div class="ctl"><label>زاویه (θ):</label><input type="range" id="trR" min="30" max="150" value="60"></div>
+    <div class="big"><span class="badge" style="background:#e53935">زاویهٔ تند = <span id="a1"></span>°</span><span class="badge" style="background:#2f80ed">زاویهٔ باز = <span id="a2"></span>°</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card def"><h3>🔵 زاویه‌های متمم</h3>اگر جمع دو زاویه <b>۹۰°</b> شود، آن‌ها <b>متمم</b> یکدیگرند.<br><span class="eq">۳۵° + ۵۵° = ۹۰°</span></div>
+    <div class="card def"><h3>🟠 زاویه‌های مکمل</h3>اگر جمع دو زاویه <b>۱۸۰°</b> شود، آن‌ها <b>مکمل</b> یکدیگرند.<br><span class="eq">۴۵° + ۱۳۵° = ۱۸۰°</span></div>
+  </div>
+  <div class="card tip"><h3>🧮 روش «حدس و آزمایش» برای پیدا کردن زاویهٔ مجهول</h3>
+  <b>مثال:</b> ؟ + ۳۵ = ۹۰ ← حدس اول ۶۰: ۶۰+۳۵=۹۵ ✖ (زیاد است)، حدس دوم ۵۵: ۵۵+۳۵=۹۰ ✔<br>
+  یک دور کامل <b>۳۶۰°</b> است؛ پس ؟ + ۱۳۵ = ۳۶۰ جواب می‌شود <b>۲۲۵°</b>.</div>
+
+  <div class="card lab-play gamebox">
+    <h3>🎯 بازی زاویه‌یاب</h3>
+    <div class="big" id="gq">…</div>
+    <div style="text-align:center;margin:8px 0"><input type="number" id="ga" placeholder="؟"> <button class="btn sm" onclick="checkG()">بررسی</button> <button class="btn sm blue" onclick="newG()">سؤال جدید</button></div>
+    <div class="big" id="gm"></div>
+  </div>
+</section>
+
+<!-- 4 QUADRILATERALS -->
+<section id="s4" class="reveal">
+  <div class="title"><div class="ic" style="background:var(--green)">▱</div><h2>۴) چهارضلعی‌ها</h2></div>
+  <div class="card def"><h3>📘 تعریف‌ها</h3>
+  شکلی که از <b>چهار پاره‌خط</b> ساخته شده باشد، <b>چهارضلعی</b> است.<br>
+  🔸 <b>ذوزنقه</b>: چهارضلعی‌ای که <b>فقط دو ضلع</b> موازی دارد.<br>
+  🔸 <b>متوازی‌الاضلاع</b>: چهارضلعی‌ای که ضلع‌های روبه‌رویش دو به دو موازی‌اند.<br>
+  🔸 بعضی چهارضلعی‌ها هیچ ضلع موازی ندارند و نام خاصی ندارند.</div>
+
+  <div class="card lab-play">
+    <h3>🔍 کاوشگر چهارضلعی‌ها (روی شکل بزن!)</h3>
+    <div class="shapes" id="shapeBtns"></div>
+    <div class="grid2"><div><svg id="shapeSvg" viewBox="0 0 220 160" width="260"></svg><div class="big" id="shapeName"></div></div>
+    <div class="props" id="shapeProps"></div></div>
+  </div>
+
+  <div class="card">
+    <h3>🌳 نمودار خانوادهٔ چهارضلعی‌ها (خیلی مهم!)</h3>
+    <div class="tree">
+      <div class="node" style="background:var(--blue)">متوازی‌الاضلاع</div>
+      <div class="row">
+        <div><div class="arrow">↙ اگر <b>زاویه‌ها</b> برابر باشند</div><div class="node" style="background:var(--green)">مستطیل</div></div>
+        <div><div class="arrow">↘ اگر <b>ضلع‌ها</b> برابر باشند</div><div class="node" style="background:var(--pink)">لوزی</div></div>
+      </div>
+      <div class="arrow">هم زاویه‌ها هم ضلع‌ها برابر ⬇</div>
+      <div class="node" style="background:var(--purple)">مربع</div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card imp"><h3>⭐ ویژگی‌های متوازی‌الاضلاع</h3>
+      الف) زاویه‌های روبه‌رو برابرند.<br>ب) ضلع‌های روبه‌رو موازی و برابرند.<br>ج) جمع دو زاویهٔ کنار هم همیشه ۱۸۰° است.</div>
+    <div class="card tip"><h3>🔪 با یک قطر…</h3>اگر در مستطیل، متوازی‌الاضلاع، لوزی یا مربع یک قطر بکشیم، <b>دو مثلث کاملاً مساوی</b> ساخته می‌شود. دو مثلث قائم‌الزاویهٔ مساوی هم می‌توانند مستطیل یا متوازی‌الاضلاع بسازند.</div>
+  </div>
+  <div class="card">
+    <h3>🧩 تانگرام: ۷ قطعه، یک مربع!</h3>
+    <svg viewBox="0 0 200 200" width="220" id="tangram">
+      <polygon points="0,0 200,0 100,100" fill="#ff5d8f"/><polygon points="0,0 100,100 0,200" fill="#2f80ed"/>
+      <polygon points="200,0 200,100 150,50" fill="#ffc233"/><polygon points="150,50 100,100 150,150 200,100" fill="#27ae60"/>
+      <polygon points="100,100 150,150 50,150" fill="#7c4dff"/><polygon points="0,200 50,150 100,200" fill="#17c3b2"/><polygon points="100,200 150,150 200,100 200,200" fill="#ff8a3d"/>
+    </svg>
+    <div style="text-align:center"><button class="btn sm" onclick="spinTangram()">🎲 قطعه‌ها را پراکنده کن / جمع کن</button></div>
+    <div style="text-align:center;font-size:15px">با این قطعه‌ها می‌توانی مثلث، مربع، متوازی‌الاضلاع و حتی ذوزنقه بسازی. امتحان کن!</div>
+  </div>
+</section>
+
+<!-- 5 PERIMETER/AREA -->
+<section id="s5" class="reveal">
+  <div class="title"><div class="ic" style="background:var(--yellow);color:#3b2a00">▦</div><h2>۵) محیط و مساحت</h2></div>
+  <div class="grid2">
+    <div class="card def"><h3>📏 محیط</h3>اندازهٔ <b>دورتادور</b> شکل. واحدش همان واحد طول است: سانتی‌متر، متر، …<br><span class="eq">محیط مستطیل = ۲ × (طول + عرض)</span></div>
+    <div class="card def"><h3>🟦 مساحت</h3>تعداد مربع‌های یکای سطحی که شکل را می‌پوشانند. واحدش: سانتی‌متر مربع، متر مربع، …<br><span class="eq">مساحت مستطیل = طول × عرض</span><br><span class="eq">مساحت مربع = ضلع × ضلع</span></div>
+  </div>
+  <div class="card lab-play">
+    <h3>🎮 مستطیل بساز و مربع‌ها را بشمار</h3>
+    <div class="ctl"><label>طول:</label><input type="range" id="gw" min="1" max="12" value="6"></div>
+    <div class="ctl"><label>عرض:</label><input type="range" id="gh" min="1" max="8" value="4"></div>
+    <div id="gridbox"></div>
+    <div class="big" id="gtxt"></div>
+  </div>
+  <div class="grid2">
+    <div class="card tip"><h3>🔄 تبدیل واحدها</h3>
+      ۱ متر = ۱۰۰ سانتی‌متر<br>۱ کیلومتر = ۱۰۰۰ متر<br>۱ سانتی‌متر = ۱۰ میلی‌متر<br>
+      <b>۱ متر مربع = ۱۰۰ × ۱۰۰ = ۱۰۰۰۰ سانتی‌متر مربع</b></div>
+    <div class="card imp"><h3>⚠️ مراقب باش!</h3>قبل از ضرب کردن، <b>واحدها باید یکسان باشند</b>. مثلاً ۱٫۱ متر و ۵۰ سانتی‌متر ← ۱۱۰ × ۵۰ = ۵۵۰۰ سانتی‌متر مربع.<br>
+    اگر مساحت دو مستطیل برابر باشد، لزومی ندارد محیطشان هم برابر باشد!</div>
+  </div>
+  <div class="card tip"><h3>🧩 شکل‌های ترکیبی: «زیرمسئله»</h3>
+  شکل را به قطعه‌های ساده (مستطیل، مربع، مثلث) تقسیم کن و مساحت‌ها را جمع کن، یا یک مستطیل بزرگ بساز و قسمت خالی را کم کن.
+  <div class="eq" style="display:block;text-align:center">مستطیل بزرگ − مستطیل کوچک = ۴×۹ − ۵×۲ = ۳۶ − ۱۰ = ۲۶</div></div>
+</section>
+
+<!-- 6 PARALLELOGRAM -->
+<section id="s6" class="reveal">
+  <div class="title"><div class="ic" style="background:var(--purple)">▱</div><h2>۶) مساحت متوازی‌الاضلاع</h2></div>
+  <div class="card def"><h3>📘 ارتفاع و قاعده</h3>
+  پاره‌خطی که از یک رأس بر ضلع مقابل <b>عمود</b> شود، <b>ارتفاع</b> نام دارد و ضلعی که ارتفاع بر آن عمود شده <b>قاعده</b> است.<br>
+  • هر مثلث <b>۳ ارتفاع</b> دارد (از هر رأس یکی).<br>
+  • هر متوازی‌الاضلاع <b>۸ ارتفاع</b> دارد (۴ رأس × ۲ ارتفاع؛ ۴ تا داخل و ۴ تا بیرون شکل).<br>
+  • در مثلث قائم‌الزاویه دو ضلع زاویهٔ قائمه خودشان ارتفاع و قاعده‌اند.</div>
+  <div class="card lab-play">
+    <h3>✂️ جادوی برش: متوازی‌الاضلاع ← مستطیل</h3>
+    <svg id="paSvg" viewBox="0 0 400 220" width="520"></svg>
+    <div class="ctl"><label>قاعده:</label><input type="range" id="pb" min="2" max="9" value="6"></div>
+    <div class="ctl"><label>ارتفاع:</label><input type="range" id="ph" min="2" max="6" value="4"></div>
+    <div style="text-align:center"><button class="btn" onclick="cutPa()">✂️ برش بزن و جابه‌جا کن</button> <button class="btn blue" onclick="drawPa()">↺ از اول</button></div>
+    <div class="big" id="paT"></div>
+  </div>
+  <div class="card imp"><h3>⭐ فرمول</h3>
+  <div class="big">مساحت متوازی‌الاضلاع = قاعده × ارتفاع</div>
+  چون مثلثِ بریده‌شده را به سمت دیگر می‌بریم، مستطیلی با طول «قاعده» و عرض «ارتفاع» به دست می‌آید.</div>
+</section>
+
+<!-- 7 TRIANGLE -->
+<section id="s7" class="reveal">
+  <div class="title"><div class="ic" style="background:var(--pink)">△</div><h2>۷) مساحت مثلث</h2></div>
+  <div class="card lab-play">
+    <h3>🔁 دو مثلث مساوی، یک متوازی‌الاضلاع</h3>
+    <svg id="trgSvg" viewBox="0 0 440 200" width="540"></svg>
+    <div class="ctl"><label>قاعده:</label><input type="range" id="tb" min="3" max="9" value="6"></div>
+    <div class="ctl"><label>ارتفاع:</label><input type="range" id="th" min="2" max="6" value="4"></div>
+    <div style="text-align:center"><button class="btn" onclick="spinTri()">🔄 مثلث دوم را بچرخان</button> <button class="btn blue" onclick="drawTri()">↺ از اول</button></div>
+    <div class="big" id="tT"></div>
+  </div>
+  <div class="card imp"><h3>⭐ فرمول</h3>
+  <div class="big">مساحت مثلث = (قاعده × ارتفاع) ÷ ۲</div>
+  هر مثلث نصف یک متوازی‌الاضلاع است. مثال: قاعده ۹ و ارتفاع ۴ ← (۹×۴)÷۲ = ۱۸</div>
+  <div class="card tip"><h3>🤯 نکتهٔ شگفت‌انگیز</h3>
+  اگر چند مثلث <b>قاعدهٔ مشترک</b> و <b>ارتفاع مساوی</b> داشته باشند، مساحتشان برابر است! چون رأس بالایی همهٔ آن‌ها روی خطی موازی با قاعده است و فاصلهٔ دو خط موازی همه‌جا یکی است.
+  <svg viewBox="0 0 360 120" width="380">
+    <line x1="10" y1="20" x2="350" y2="20" stroke="#aaa" stroke-dasharray="6"/><line x1="60" y1="100" x2="300" y2="100" stroke="#e53935" stroke-width="5"/>
+    <polygon id="m1" points="60,100 300,100 80,20" fill="rgba(47,128,237,.25)" stroke="#2f80ed" stroke-width="2"/>
+    <polygon points="60,100 300,100 180,20" fill="rgba(39,174,96,.25)" stroke="#27ae60" stroke-width="2"/>
+    <polygon points="60,100 300,100 300,20" fill="rgba(255,93,143,.25)" stroke="#ff5d8f" stroke-width="2"/>
+    <circle r="7" fill="#7c4dff" cy="20"><animate attributeName="cx" values="30;330;30" dur="5s" repeatCount="indefinite"/></circle>
+    <text x="10" y="14" font-size="12" class="lab">خط موازی</text></svg></div>
+</section>
+
+<!-- 8 EXERCISES -->
+<section id="s8" class="reveal">
+  <div class="title"><div class="ic" style="background:#17c3b2">✏️</div><h2>۸) تمرین‌های کتاب با پاسخ</h2></div>
+  <div class="card tip">اول خودت حل کن، بعد روی سؤال بزن تا پاسخ باز شود. 😉</div>
+  <div id="exList"></div>
+</section>
+
+<!-- 9 QUIZ -->
+<section id="s9" class="reveal">
+  <div class="title"><div class="ic" style="background:var(--orange)">🏆</div><h2>۹) آزمونک بزرگ</h2></div>
+  <div class="card" id="quiz"></div>
+</section>
+
+<!-- 10 SUMMARY -->
+<section id="s10" class="reveal">
+  <div class="title"><div class="ic" style="background:var(--purple)">📌</div><h2>۱۰) جمع‌بندی فرمول‌ها</h2></div>
+  <div class="fgrid">
+    <div class="fcard" style="background:#e53935">محیط مستطیل<br><span class="eq">۲ × (طول + عرض)</span></div>
+    <div class="fcard" style="background:#2f80ed">مساحت مستطیل<br><span class="eq">طول × عرض</span></div>
+    <div class="fcard" style="background:#27ae60">مساحت مربع<br><span class="eq">ضلع × ضلع</span></div>
+    <div class="fcard" style="background:#7c4dff">مساحت متوازی‌الاضلاع<br><span class="eq">قاعده × ارتفاع</span></div>
+    <div class="fcard" style="background:#ff5d8f">مساحت مثلث<br><span class="eq">(قاعده × ارتفاع) ÷ ۲</span></div>
+    <div class="fcard" style="background:#ff8a3d">متمم / مکمل<br><span class="eq">۹۰° / ۱۸۰°</span></div>
+  </div>
+  <div class="card imp" style="margin-top:20px"><h3>📝 فرهنگ نوشتن: کامل کن</h3>
+  • ذوزنقه چهارضلعی‌ای است که <b>فقط دو ضلع موازی</b> دارد.<br>
+  • مربع نوعی مستطیل است که <b>تمام اضلاعش با هم مساوی</b> باشند.<br>
+  • مربع نوعی لوزی است که <b>تمام زاویه‌هایش ۹۰°</b> باشند.<br>
+  • مستطیل نوعی متوازی‌الاضلاع است که <b>تمام زاویه‌هایش ۹۰°</b> باشند.<br>
+  • لوزی نوعی متوازی‌الاضلاع است که <b>تمام اضلاعش مساوی</b> باشند.</div>
+</section>
+</main>
+<footer>ساخته‌شده بر پایهٔ کتاب ریاضی چهارم ابتدایی – فصل ششم و جزوهٔ پاسخ صفحه‌به‌صفحه 💜<br>پیروز باشی، ریاضی‌دان کوچولو!</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.','٫');
+const NS='http://www.w3.org/2000/svg';
+
+/* progress, nav, reveal */
+addEventListener('scroll',()=>{
+  const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  document.querySelectorAll('nav a').forEach(a=>{const s=$(a.getAttribute('href'));const r=s.getBoundingClientRect();a.classList.toggle('on',r.top<200&&r.bottom>200)});
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.05});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+/* stars + confetti */
+let stars=0;
+function addStar(n=1){stars+=n;$('#starN').textContent=fa(stars);const s=$('#stars');s.classList.add('pop');setTimeout(()=>s.classList.remove('pop'),300)}
+function confetti(){const em=['🎉','⭐','✨','🎊','💜','🟡'];for(let i=0;i<28;i++){const d=document.createElement('div');d.className='conf';d.textContent=em[i%em.length];d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
+
+/* svg helper */
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,t,fill,size=16){const e=el('text',{x,y,fill,'font-size':size,class:'lab','text-anchor':'middle'},parent);e.textContent=t;return e}
+
+/* 1: perpendicular lab */
+function perp(){
+  const a=+$('#perpR').value,svg=$('#perpSvg');svg.innerHTML='';
+  const cx=160,cy=110,r=95,rad=a*Math.PI/180;
+  el('line',{x1:cx-r,y1:cy,x2:cx+r,y2:cy,stroke:'#e53935','stroke-width':5,'stroke-linecap':'round'},svg);
+  el('line',{x1:cx-r*Math.cos(rad),y1:cy+r*Math.sin(rad),x2:cx+r*Math.cos(rad),y2:cy-r*Math.sin(rad),stroke:'#2f80ed','stroke-width':5,'stroke-linecap':'round'},svg);
+  const ok=Math.abs(a-90)<2;
+  if(ok){el('rect',{x:cx,y:cy-18,width:18,height:18,fill:'rgba(39,174,96,.3)',stroke:'#27ae60','stroke-width':3},svg)}
+  else{el('path',{d:`M ${cx+30} ${cy} A 30 30 0 0 0 ${cx+30*Math.cos(rad)} ${cy-30*Math.sin(rad)}`,fill:'none',stroke:'#ff8a3d','stroke-width':4},svg)}
+  $('#perpT').innerHTML=ok?'✅ آفرین! زاویه ۹۰° است؛ خط‌ها بر هم <b>عمودند</b>':`زاویه = ${fa(a)}° ← هنوز عمود نیستند`;
+  if(ok&&!perp.done){perp.done=1;addStar()}
+}
+$('#perpR').oninput=perp;perp();
+function playSquare(){
+  const sq=$('#sq'),ln=$('#perpLine');ln.style.transition='none';ln.setAttribute('stroke-dashoffset',90);
+  let t=0;const id=setInterval(()=>{t+=2;const x=Math.min(190,t*2);sq.setAttribute('transform',`translate(${x} 0)`);if(x>=190){clearInterval(id);ln.style.transition='stroke-dashoffset 1s';ln.setAttribute('stroke-dashoffset',0)}},16);
+}
+
+/* 3: transversal */
+function tr(){
+  const th=+$('#trR').value,svg=$('#trSvg');svg.innerHTML='';
+  const y1=70,y2=190,rad=th*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad);
+  const x1=230,x2=x1+(y2-y1)*c/s;
+  el('line',{x1:20,y1:y1,x2:440,y2:y1,stroke:'#2f80ed','stroke-width':4},svg);
+  el('line',{x1:20,y1:y2,x2:440,y2:y2,stroke:'#2f80ed','stroke-width':4},svg);
+  const ext=70;
+  el('line',{x1:x1-ext*c,y1:y1-ext*s,x2:x2+ext*c,y2:y2+ext*s,stroke:'#555','stroke-width':3},svg);
+  const A='#e53935',B='#2f80ed';
+  [[x1,y1],[x2,y2]].forEach(([px,py])=>{
+    const q=[[1,1,th,A],[1,-1,180-th,B],[-1,-1,th,A],[-1,1,180-th,B]];
+    // lower-right = th (red), upper-right=180-th (blue), upper-left= th, lower-left=180-th
+    const L=[{dx:1,dy:1,v:th,col:A},{dx:1,dy:-1,v:180-th,col:B},{dx:-1,dy:-1,v:th,col:A},{dx:-1,dy:1,v:180-th,col:B}];
+    L.forEach(o=>{
+      const ang=o.v===th&&o.dx===1?[0,th]:null;
+      const mid=(o.dx===1&&o.dy===1)?th/2:(o.dx===1&&o.dy===-1)?-(180-th)/2:(o.dx===-1&&o.dy===-1)?-(180-th/2):(180-(180-th)/2);
+      const m=mid*Math.PI/180,rr=32;
+      txt(svg,px+rr*Math.cos(m)*1.15,py+rr*Math.sin(m)*1.15+5,fa(Math.round(o.v)),o.col,14);
+    });
+  });
+  $('#a1').textContent=fa(th<=90?th:180-th);$('#a2').textContent=fa(th<=90?180-th:th);
+}
+$('#trR').oninput=tr;tr();
+
+/* angle game */
+let G;
+function newG(){
+  const t=[90,180,360][Math.floor(Math.random()*3)];
+  const a=t===90?5*(1+Math.floor(Math.random()*17)):t===180?5*(1+Math.floor(Math.random()*35)):5*(1+Math.floor(Math.random()*71));
+  G={a,t,ans:t-a};$('#gq').textContent=`؟ + ${fa(a)}° = ${fa(t)}°`;$('#ga').value='';$('#gm').textContent='';
+}
+function checkG(){
+  const v=+$('#ga').value;if(!$('#ga').value)return;
+  if(v===G.ans){$('#gm').textContent='🎉 درست گفتی!';addStar();setTimeout(newG,1100)}
+  else $('#gm').textContent=v>G.ans?'⬇ کمی زیاد است، دوباره حدس بزن':'⬆ کمی کم است، دوباره حدس بزن';
+}
+newG();
+
+/* 4: shapes */
+const SH=[
+ {n:'مربع',pts:'60,30 160,30 160,130 60,130',p:[0,1,1,1,1,1],c:'#7c4dff'},
+ {n:'مستطیل',pts:'30,40 190,40 190,120 30,120',p:[0,1,1,1,0,1],c:'#27ae60'},
+ {n:'لوزی',pts:'110,10 170,80 110,150 50,80',p:[0,1,1,1,1,0],c:'#ff5d8f'},
+ {n:'متوازی‌الاضلاع',pts:'60,40 200,40 160,125 20,125',p:[0,1,1,1,0,0],c:'#2f80ed'},
+ {n:'ذوزنقه',pts:'70,40 150,40 200,125 20,125',p:[1,0,0,0,0,0],c:'#ff8a3d'}];
+const PR=['فقط دو ضلع موازی دارد','ضلع‌های روبه‌رو موازی‌اند','ضلع‌های روبه‌رو مساوی‌اند','زاویه‌های روبه‌رو مساوی‌اند','۴ ضلع مساوی دارد','۴ زاویهٔ مساوی دارد'];
+function showShape(i){
+  const s=SH[i];document.querySelectorAll('#shapeBtns button').forEach((b,j)=>b.classList.toggle('on',i===j));
+  const svg=$('#shapeSvg');svg.innerHTML='';const p=el('polygon',{points:s.pts,fill:s.c,'fill-opacity':.7,stroke:s.c,'stroke-width':4,'stroke-linejoin':'round'},svg);
+  p.style.transformOrigin='center';p.animate([{transform:'scale(.3) rotate(-30deg)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:450,easing:'cubic-bezier(.3,1.5,.5,1)'});
+  $('#shapeName').textContent=s.n;
+  $('#shapeProps').innerHTML=PR.map((t,k)=>`<div class="${s.p[k]?'y':'n'}"><span>${t}</span><span>${s.p[k]?'✔':'—'}</span></div>`).join('');
+}
+SH.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.n;b.onclick=()=>showShape(i);$('#shapeBtns').appendChild(b)});
+showShape(0);
+let spread=false;
+function spinTangram(){
+  spread=!spread;document.querySelectorAll('#tangram polygon').forEach((p,i)=>{
+    p.style.transition='transform .9s cubic-bezier(.3,1.4,.5,1)';
+    p.style.transform=spread?`translate(${(Math.random()-.5)*160}px,${(Math.random()-.5)*160}px) rotate(${Math.random()*180}deg)`:'none';
+    p.style.transformOrigin='center';p.style.transformBox='fill-box';
+  });
+}
+
+/* 5: grid */
+function grid(){
+  const w=+$('#gw').value,h=+$('#gh').value,g=$('#gridbox');
+  g.style.gridTemplateColumns=`repeat(${w},26px)`;g.innerHTML='';
+  for(let i=0;i<w*h;i++){const c=document.createElement('i');c.style.animationDelay=(i*12)+'ms';g.appendChild(c)}
+  $('#gtxt').innerHTML=`مساحت = ${fa(w)} × ${fa(h)} = <span style="color:#e53935">${fa(w*h)}</span> مربع<br>محیط = ۲ × (${fa(w)} + ${fa(h)}) = <span style="color:#2f80ed">${fa(2*(w+h))}</span>`;
+}
+$('#gw').oninput=$('#gh').oninput=grid;grid();
+
+/* 6: parallelogram */
+const U=30;let paCut=false;
+function drawPa(){
+  paCut=false;const b=+$('#pb').value,h=+$('#ph').value,s=2,svg=$('#paSvg');svg.innerHTML='';
+  const ox=20,oy=20;
+  const P=(x,y)=>`${ox+x*U},${oy+y*U}`;
+  el('polygon',{points:[P(s,0),P(s,h),P(b,h),P(b+s,0)].join(' '),fill:'#b79bff',stroke:'#7c4dff','stroke-width':2},svg);
+  el('polygon',{id:'paTri',points:[P(0,h),P(s,0),P(s,h)].join(' '),fill:'#ff8fb3',stroke:'#ff5d8f','stroke-width':2},svg);
+  el('line',{x1:ox+s*U,y1:oy,x2:ox+s*U,y2:oy+h*U,stroke:'#222','stroke-dasharray':'5','stroke-width':2},svg);
+  txt(svg,ox+(s+b/2)*U,oy+h*U+22,'قاعده = '+fa(b),'#7c4dff',15);
+  const t=txt(svg,ox+s*U-8,oy+h*U/2,'ارتفاع = '+fa(h),'#222',14);t.setAttribute('text-anchor','end');
+  $('#paT').innerHTML=`مساحت = ${fa(b)} × ${fa(h)} = <span style="color:#e53935">${fa(b*h)}</span>`;
+}
+function cutPa(){
+  drawPa();const b=+$('#pb').value;const tri=$('#paTri');
+  tri.style.transition='transform 1.4s cubic-bezier(.5,0,.3,1)';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{tri.style.transform=`translateX(${b*U}px)`}));
+  setTimeout(()=>{$('#paT').innerHTML='✨ شد مستطیل! طول × عرض = '+fa(b)+' × '+fa(+$('#ph').value)+' = <span style="color:#e53935">'+fa(b*(+$('#ph').value))+'</span>';addStar()},1500);
+}
+$('#pb').oninput=$('#ph').oninput=drawPa;drawPa();
+
+/* 7: triangle */
+let triAnim;
+function drawTri(){
+  cancelAnimationFrame(triAnim);
+  const b=+$('#tb').value,h=+$('#th').value,p=Math.min(3,b-1),svg=$('#trgSvg');svg.innerHTML='';
+  const ox=20,oy=20,V=Math.min(30,Math.floor(400/(b+p)));
+  const pt=(x,y)=>`${ox+x*V},${oy+y*V}`;
+  const A=[0,h],B=[b,h],C=[p,0];
+  el('polygon',{points:[pt(...A),pt(...B),pt(...C)].join(' '),fill:'#9ad0ff',stroke:'#2f80ed','stroke-width':2},svg);
+  el('line',{x1:ox+p*V,y1:oy,x2:ox+p*V,y2:oy+h*V,stroke:'#222','stroke-dasharray':'5','stroke-width':2},svg);
+  const g=el('g',{id:'trgCopy'},svg);
+  el('polygon',{points:[pt(...A),pt(...B),pt(...C)].join(' '),fill:'rgba(255,93,143,.55)',stroke:'#ff5d8f','stroke-width':2},g);
+  svg.dataset.cx=ox+((b+p)/2)*V;svg.dataset.cy=oy+(h/2)*V;
+  txt(svg,ox+b*V/2,oy+h*V+24,'قاعده = '+fa(b),'#2f80ed',15);
+  $('#tT').innerHTML=`مساحت مثلث = (${fa(b)} × ${fa(h)}) ÷ ۲ = <span style="color:#e53935">${fa(b*h/2)}</span>`;
+}
+function spinTri(){
+  drawTri();const svg=$('#trgSvg'),g=$('#trgCopy'),cx=svg.dataset.cx,cy=svg.dataset.cy;let a=0;
+  (function step(){a+=3;g.setAttribute('transform',`rotate(${a} ${cx} ${cy})`);
+    if(a<180)triAnim=requestAnimationFrame(step);
+    else{$('#tT').innerHTML='✨ دو مثلث مساوی = یک متوازی‌الاضلاع به مساحت '+fa($('#tb').value*$('#th').value)+'؛ پس مثلث نصف آن است: <span style="color:#e53935">'+fa($('#tb').value*$('#th').value/2)+'</span>';addStar()}})();
+}
+$('#tb').oninput=$('#th').oninput=drawTri;drawTri();
+
+/* 8: exercises (from textbook & answer key) */
+const EX=[
+['صفحهٔ ۱۲۰ – حل مسئله',[
+ ['کدام خط‌ها با هم زاویهٔ راست می‌سازند؟','خط‌های ۲ و ۳ بر هم عمودند و خط‌های ۳ و ۴ نیز عمودند. (خط‌ها را ادامه می‌دهیم تا هم را قطع کنند، سپس با گونیا بررسی می‌کنیم.)']]],
+['صفحهٔ ۱۲۱ – حدس و آزمایش',[
+ ['زاویهٔ مجهول: ؟ + ۳۵ = ۹۰','حدس اول ۶۰ ← ۹۵ ✖ ؛ حدس دوم <b>۵۵</b> ← ۹۰ ✔. این دو زاویه <b>متمم</b>اند.'],
+ ['زاویهٔ مجهول: ؟ + ۴۵ = ۱۸۰','حدس اول ۱۴۰ ← ۱۸۵ ✖ ؛ حدس دوم <b>۱۳۵</b> ← ۱۸۰ ✔. این دو زاویه <b>مکمل</b>اند.'],
+ ['زاویهٔ مجهول: ؟ + ۱۳۵ = ۳۶۰','حدس اول ۲۳۰ ← ۳۶۵ ✖ ؛ حدس دوم <b>۲۲۵</b> ← ۳۶۰ ✔.']]],
+['صفحهٔ ۱۲۲ و ۱۲۳ – عمود',[
+ ['چه چیزهایی در کلاس زاویهٔ راست دارند؟','تختهٔ کلاس، محل برخورد دیوار و سقف، محل برخورد دیوار و کف، چهارچوب در، گوشهٔ میز و …'],
+ ['تعریف خط عمود','هر گاه دو خط با هم زاویهٔ راست بسازند، می‌گوییم آن دو خط بر هم <b>عمودند</b>.'],
+ ['آیا خط ۱ بر خط ۲ عمود است؟ با چه وسیله‌ای می‌فهمی؟','خط ۱ را ادامه می‌دهیم تا به خط ۲ برسد، سپس با <b>گونیا</b> عمود بودن را بررسی می‌کنیم.']]],
+['صفحهٔ ۱۲۴ و ۱۲۵ – عمود و موازی',[
+ ['از یک نقطه روی یک خط چند عمود می‌توان رسم کرد؟ و بر یک خط چند عمود؟','از یک نقطه فقط <b>۱</b> عمود؛ بر یک خط <b>بی‌نهایت</b> عمود.'],
+ ['اگر سه زاویه‌ای که خط مورب با خط‌های (م)، (ن) و (ک) می‌سازد هر کدام ۴۵° باشد، چه نتیجه‌ای می‌گیریم؟','هر سه خط با هم <b>موازی‌اند</b> (زاویه‌های متناظر برابرند).'],
+ ['خط‌های ۱ و ۲ را عمود بر خط (م) رسم کنید. آیا همدیگر را قطع می‌کنند؟','<b>خیر.</b> دو خط عمود بر یک خط با هم موازی‌اند.'],
+ ['خط‌های ۱ و ۲ موازی‌اند و ۳ و ۴ هم موازی؛ یکی از زاویه‌ها ۶۰° است. بقیه؟','زاویه‌های تند با هم برابرند (۶۰°) و زاویه‌های باز هم برابرند: ۱۸۰ − ۶۰ = <b>۱۲۰°</b>.'],
+ ['چرا با یک گوشهٔ گونیا می‌توان دو خط موازی کشید؟','چون هر دو زاویه با یک گوشهٔ گونیا ساخته شده‌اند، پس با هم برابرند و دو خط رسم‌شده با هم موازی می‌شوند.'],
+ ['با گونیا یک مستطیل رسم کنید.','روی یک خط راست دو نقطه می‌گذاریم و از هر کدام با گونیا خط عمود می‌کشیم. روی یکی از عمودها نقطه‌ای می‌گیریم و از آن عمودی بر خط مقابل رسم می‌کنیم؛ چهارضلعی حاصل <b>مستطیل</b> است.']]],
+['صفحهٔ ۱۲۶ تا ۱۲۹ – چهارضلعی‌ها',[
+ ['کدام شکل‌ها (در فعالیت ۱) ضلع موازی ندارند؟','شکل‌های ۶ و ۹.'],
+ ['شکل‌هایی که ۴ ضلع دو به دو موازی دارند؟','شکل‌های ۱، ۲، ۴، ۵ و ۷ (متوازی‌الاضلاع و مستطیل و …).'],
+ ['در متوازی‌الاضلاع ضلع‌ها و زاویه‌های روبه‌رو چه رابطه‌ای دارند؟','هر دو <b>مساوی</b>‌اند.'],
+ ['رابطهٔ بین مستطیل، لوزی و مربع در نمودار','متوازی‌الاضلاع: اگر <b>زاویه‌ها</b> برابر شوند ← مستطیل؛ اگر <b>ضلع‌ها</b> برابر شوند ← لوزی؛ هر دو برابر ← <b>مربع</b>.'],
+ ['در کدام شکل‌ها با رسم یک قطر دو مثلث مساوی پدید می‌آید؟','در هر چهار شکل (مربع، مستطیل، لوزی، متوازی‌الاضلاع).'],
+ ['با دو مثلث قائم‌الزاویهٔ مساوی کدام چهارضلعی‌ها را می‌توان ساخت؟','<b>مستطیل</b> و <b>متوازی‌الاضلاع</b>.'],
+ ['با دو مثلث متساوی‌الاضلاع هم‌اندازه چند نوع چهارضلعی می‌توان ساخت؟','فقط <b>یکی</b>: <b>لوزی</b>. (زیرا هر ضلع که کنار هم قرار گیرد، همان شکل ساخته می‌شود.)']]],
+['صفحهٔ ۱۳۰ و ۱۳۱ – ارتفاع',[
+ ['یک مثلث چند ارتفاع دارد؟ چرا؟','<b>۳</b> ارتفاع؛ چون ۳ رأس و ۳ ضلع دارد و از هر رأس یک ارتفاع به ضلع روبه‌رو رسم می‌شود.'],
+ ['یک متوازی‌الاضلاع چند ارتفاع دارد؟ چرا؟','<b>۸</b> ارتفاع؛ ۴ رأس دارد و از هر رأس ۲ ارتفاع رسم می‌شود: <span class="eq">۴ × ۲ = ۸</span>'],
+ ['مساحت متوازی‌الاضلاع‌ها روی صفحهٔ شطرنجی','۸ ، ۱۸ و ۱۸ واحد سطح. (مثلث‌های ناقص را کنار هم می‌گذاریم تا مربع کامل شوند.)'],
+ ['مساحت مثلث‌ها با رسم قطر مستطیل','نصف مساحت مستطیل: <span class="eq">۸×۱=۸ ← ۸÷۲=۴</span> ، <span class="eq">۸×۲=۱۶ ← ۱۶÷۲=۸</span> ، <span class="eq">۸×۳=۲۴ ← ۲۴÷۲=۱۲</span> ، <span class="eq">۲×۷=۱۴ ← ۱۴÷۲=۷</span>']]],
+['صفحهٔ ۱۳۲ و ۱۳۳ – مساحت متوازی‌الاضلاع و مثلث',[
+ ['مساحت سه متوازی‌الاضلاع','<span class="eq">۶×۴ = ۲۴</span> ، <span class="eq">۵×۲ = ۱۰</span> ، <span class="eq">۳×۶ = ۱۸</span>'],
+ ['مساحت مثلث‌های داده‌شده','<span class="eq">(۳×۵)÷۲ = ۷٫۵</span> ، <span class="eq">(۳×۲)÷۲ = ۳</span> ، <span class="eq">(۴×۲)÷۲ = ۴</span>'],
+ ['در مثلث قائم‌الزاویه (اضلاع ۳ و ۴)، مساحت را با دو قاعدهٔ متفاوت حساب کنید.','<span class="eq">(۴×۳)÷۲ = ۶</span> و <span class="eq">(۳×۴)÷۲ = ۶</span> ← پاسخ‌ها <b>متفاوت نیستند</b>.'],
+ ['مساحت مثلث‌ها از دو راه (قاعده ۸۰ و ارتفاع ۳۰ / قاعده ۵۰ و ارتفاع ۴۸)','<span class="eq">(۸۰×۳۰)÷۲ = ۱۲۰۰</span> و <span class="eq">(۴۸×۵۰)÷۲ = ۱۲۰۰</span> ؛ همچنین <span class="eq">(۳۰×۴۰)÷۲ = ۶۰۰ = (۲۴×۵۰)÷۲</span>'],
+ ['چرا مساحت ۶ مثلثِ با قاعدهٔ (ب‌س) برابر است؟','رأس بالایی همهٔ مثلث‌ها روی خط ۱ است که با (ب‌س) موازی است و فاصلهٔ دو خط موازی همه‌جا برابر است؛ پس ارتفاع‌ها برابرند و قاعده هم یکی است ← مساحت‌ها مساوی.'],
+ ['چگونه مساحت مثلث را از متوازی‌الاضلاع به دست می‌آوریم؟','دو مثلث هم‌اندازه کنار هم می‌گذاریم و متوازی‌الاضلاع می‌سازیم؛ قاعده و ارتفاع‌شان مساوی است. چون مثلث نصف متوازی‌الاضلاع است، <b>مساحت مثلث = (قاعده × ارتفاع) ÷ ۲</b>.']]],
+['صفحهٔ ۱۳۴ – محیط و مساحت',[
+ ['چرا عددهای دو دانش‌آموز (فرش ۴×۳ متر) متفاوت است؟','چون واحد یکی <b>متر</b> و دیگری <b>سانتی‌متر</b> است: <span class="eq">۴×۳ = ۱۲ متر مربع</span> و <span class="eq">۴۰۰×۳۰۰ = ۱۲۰۰۰۰ سانتی‌متر مربع</span>'],
+ ['باغچه ۶ متر مربع، ۶ قسمت. مساحت هر قسمت؟','<span class="eq">۶ ÷ ۶ = ۱ متر مربع</span> (ضلع هر مربع ۱ متر)'],
+ ['زمین ۱۰۰×۴۰ متر؛ ۴۷۰ متر مربع جاده‌سازی شده. چه مقدار برای کشاورزی مانده؟','مساحت: <span class="eq">۱۰۰×۴۰ = ۴۰۰۰</span> ← <span class="eq">۴۰۰۰ − ۴۷۰ = ۳۵۳۰ متر مربع</span>']]],
+['صفحهٔ ۱۳۵ – کار در کلاس',[
+ ['ضلع مربعی ۱ متر؛ اگر هر ضلع ۱۰ قسمت شود چند مربع کوچک؟ اگر ۱۰۰ قسمت شود؟','<span class="eq">۱۰×۱۰ = ۱۰۰</span> مربع و <span class="eq">۱۰۰×۱۰۰ = ۱۰۰۰۰</span> مربع. هر مربع کوچک ۱×۱ = ۱ سانتی‌متر مربع.'],
+ ['مساحت مستطیل ۱٫۱ متر × ۵۰ سانتی‌متر','۱٫۱ متر = ۱۱۰ سانتی‌متر ← <span class="eq">۱۱۰×۵۰ = ۵۵۰۰ سانتی‌متر مربع</span>'],
+ ['فعالیت: محیط و مساحت شکل‌های «آ» ، «ب» و «ج»','«آ»: محیط ۱۲ سانتی‌متر، مساحت ۶. «ب»: محیط ۱۸ سانتی‌متر، مساحت ۱۶. «ج»: مساحت ۸. <br>محیط دورتادور شکل است (واحد طول)؛ مساحت تعداد مربع‌های داخل (واحد سطح).']]],
+['صفحهٔ ۱۳۶ – شکل‌های ترکیبی',[
+ ['شکل سبز (سه دانش‌آموز)','<span class="eq">۸ + ۸ + ۱۲ = ۲۸</span> (متوازی‌الاضلاع ۴×۲=۸، مستطیل ۲×۴=۸، مستطیل ۶×۲=۱۲). راه دیگر: مربع ۱۶ + مربع ۴ + متوازی‌الاضلاع ۸ = ۲۸'],
+ ['مساحت شکل‌های پله‌ای','نارنجی: <span class="eq">۴×۵ = ۲۰</span> ؛ آبی: <span class="eq">۱×۶ = ۶</span> ؛ قرمز: <span class="eq">۱×۱۴ = ۱۴</span>'],
+ ['مساحت قسمت‌های رنگی','اول: <span class="eq">۱۶ − ۴ = ۱۲</span> ؛ دوم: <span class="eq">۴×۴ + ۲ + ۲ = ۲۰</span> ؛ سوم: <span class="eq">۲۲ − ۶ = ۱۶</span>']]],
+['صفحهٔ ۱۳۷ – تمرین',[
+ ['دو فرش ۴×۳ متری؛ چرا پاسخ ۴۸ (=۸×۶) اشتباه است؟','هر فرش <span class="eq">۴×۳ = ۱۲</span> است و مجموع <span class="eq">۱۲+۱۲ = ۲۴</span>. ۸×۶ مساحت مستطیل بزرگ‌تری است که کل آن پوشیده از فرش نیست.'],
+ ['کف حمام ۲٫۲ × ۱٫۸ متر، کاشی ۲۰×۲۰ سانتی‌متر. چند کاشی؟','<span class="eq">۲۲۰×۱۸۰ = ۳۹۶۰۰</span> و هر کاشی <span class="eq">۲۰×۲۰ = ۴۰۰</span> ← <span class="eq">۳۹۶۰۰ ÷ ۴۰۰ = ۹۹ کاشی</span>'],
+ ['نوار آب‌بندی دور حمام چند متر؟','<span class="eq">۲×(۲٫۲+۱٫۸) = ۸ متر</span>'],
+ ['باغچهٔ ۳×۲ متر: طول نردهٔ دور آن؟ و قسمت کاشته‌نشده (نیمی گل کاشته‌اند)؟','نرده: <span class="eq">۲×(۳+۲) = ۱۰ متر</span> ؛ مساحت <span class="eq">۳×۲ = ۶</span> ← نصف: <b>۳ متر مربع</b> کاشته نشده.'],
+ ['مساحت شکل مربع + مثلث (ضلع مربع ۵، مثلث قائم ۳ و ۴)','<span class="eq">۵×۵ = ۲۵</span> ، <span class="eq">(۳×۴)÷۲ = ۶</span> ← <span class="eq">۲۵+۶ = ۳۱</span>'],
+ ['مساحت رنگی مستطیل ۱۳×۷ با مثلث سفید (۵ و ۱۲)','<span class="eq">۱۳×۷ = ۹۱</span> ، <span class="eq">(۵×۱۲)÷۲ = ۳۰</span> ← <span class="eq">۹۱ − ۳۰ = ۶۱</span>']]],
+['صفحهٔ ۱۳۸ تا ۱۴۰ – مرور فصل',[
+ ['زاویه‌های مجهول','<span class="eq">۹۰−۲۰ = ۷۰°</span> ؛ <span class="eq">۱۸۰−۳۰ = ۱۵۰°</span> ؛ <span class="eq">۳۶۰−۱۴۰ = ۲۲۰°</span>'],
+ ['مساحت یکسان، ولی کدام مستطیل محیط بیشتری دارد؟ (مساحت ۱۲)','۱×۱۲ ← محیط ۲۶ ؛ ۲×۶ ← ۱۶ ؛ ۳×۴ ← ۱۴. بیشترین محیط: <b>۲۶</b>. پس اگر مساحت‌ها برابر باشند، محیط‌ها لزوماً برابر نیستند.'],
+ ['محیط برابر؛ کدام مستطیل بیشترین مساحت را دارد؟','۵×۱ ← ۵ ؛ ۴×۲ ← ۸ ؛ ۳×۳ ← ۹. بیشترین مساحت: <b>مربع ۳×۳ = ۹</b>.'],
+ ['در شکل با زاویهٔ ۶۰° و ضلع‌های ۳ لوزی‌شکل، زاویه‌ها؟','زاویه‌های روبه‌رو برابرند: ۶۰ و ۱۲۰ ؛ و همهٔ ضلع‌ها ۳.'],
+ ['لوزی چیست؟','نوعی متوازی‌الاضلاع که تمام اضلاعش با هم مساوی باشند.'],
+ ['مهران با ۴ قطعه متوازی‌الاضلاع ساخته؛ برای ساختن لوزی چه کند؟ و چگونه به مربع تبدیلش کند؟','باید <b>چهار قطعهٔ هم‌اندازه</b> را با پیچ و مهره به هم وصل کند. برای تبدیل به مربع، به ضلع‌های کناری فشار می‌آورد تا زاویه‌ها <b>راست</b> شوند.']]],
+['تمرین پایانی (جزوهٔ شهر تهران)',[
+ ['متوازی‌الاضلاعی با قاعدهٔ ۸ و ارتفاع ۴ و مثلثی با قاعدهٔ ۱۲ و ارتفاع ۹','<span class="eq">۸×۴ = ۳۲</span> و <span class="eq">(۱۲×۹)÷۲ = ۵۴</span>'],
+ ['در متوازی‌الاضلاعی یک زاویه ۶۵° است. زاویهٔ کنار آن؟','مکمل ۶۵: <span class="eq">۱۸۰ − ۶۵ = ۱۱۵°</span>'],
+ ['دو ویژگی مهم خط‌های موازی','۱) فاصلهٔ آن‌ها در همهٔ نقطه‌ها یکسان است و هرگز هم را قطع نمی‌کنند. ۲) خط مورب زاویه‌های تند را با هم و زاویه‌های باز را با هم برابر می‌سازد (دو خط عمود بر یک خط هم موازی‌اند).']]]
+];
+const exL=$('#exList');
+EX.forEach(([t,qs])=>{
+  exL.insertAdjacentHTML('beforeend',`<div class="pg">${t}</div>`);
+  qs.forEach(([q,a])=>{
+    const d=document.createElement('details');d.innerHTML=`<summary>${q}</summary><div class="ans">${a}</div>`;
+    d.addEventListener('toggle',()=>{if(d.open&&!d.seen){d.seen=1}});
+    exL.appendChild(d);
+  });
+});
+
+/* 9: quiz */
+const Q=[
+ ['ذوزنقه چند ضلع موازی دارد؟',['هیچ','فقط دو ضلع','چهار ضلع (دو به دو)','سه ضلع'],1,'ذوزنقه چهارضلعی‌ای است که فقط دو ضلع موازی دارد.'],
+ ['کدام چهارضلعی هم ۴ ضلع مساوی دارد هم ۴ زاویهٔ مساوی؟',['مستطیل','لوزی','مربع','ذوزنقه'],2,'مربع هم ضلع‌ها و هم زاویه‌هایش برابرند.'],
+ ['اگر یکی از زاویه‌های متوازی‌الاضلاعی ۶۵° باشد، زاویهٔ کنار آن چند درجه است؟',['۱۱۵','۲۵','۶۵','۱۲۵'],0,'جمع دو زاویهٔ کنار هم ۱۸۰ است: ۱۸۰ − ۶۵ = ۱۱۵.'],
+ ['هر متوازی‌الاضلاع چند ارتفاع دارد؟',['۲','۴','۶','۸'],3,'۴ رأس و از هر رأس ۲ ارتفاع: ۴×۲ = ۸.'],
+ ['مساحت متوازی‌الاضلاعی با قاعدهٔ ۹ و ارتفاع ۳ چند است؟',['۱۲','۲۷','۱۸','۳۶'],1,'قاعده × ارتفاع = ۹×۳ = ۲۷.'],
+ ['مساحت مثلثی با قاعدهٔ ۱۲ و ارتفاع ۹؟',['۱۰۸','۲۱','۵۴','۴۲'],2,'(۱۲×۹)÷۲ = ۵۴.'],
+ ['محیط مستطیلی به طول ۶ و عرض ۴؟',['۲۴','۲۰','۱۰','۱۶'],1,'۲×(۶+۴) = ۲۰.'],
+ ['دو خطی که بر یک خط عمودند، نسبت به هم چگونه‌اند؟',['موازی','عمود','متقاطع با زاویهٔ ۶۰','هیچ رابطه‌ای ندارند'],0,'دو خط عمود بر یک خط با هم موازی‌اند.'],
+ ['متمم زاویهٔ ۳۵ درجه کدام است؟',['۱۴۵','۵۵','۴۵','۱۳۵'],1,'۹۰ − ۳۵ = ۵۵.'],
+ ['یک متر مربع چند سانتی‌متر مربع است؟',['۱۰۰','۱۰۰۰','۱۰۰۰۰','۱۰۰۰۰۰'],2,'۱۰۰ × ۱۰۰ = ۱۰۰۰۰.'],
+ ['اگر مساحت دو مستطیل برابر باشد، محیطشان …',['حتماً برابر است','لزوماً برابر نیست','حتماً نابرابر است','صفر است'],1,'مثلاً ۱×۱۲ و ۳×۴ هر دو مساحت ۱۲ دارند ولی محیط‌هایشان ۲۶ و ۱۴ است.'],
+ ['زمینی ۱۰۰×۴۰ متر داریم و ۴۷۰ متر مربع آن جاده شده. مساحت باقی‌مانده؟',['۳۵۳۰','۴۴۷۰','۳۶۰۰','۳۵۰۰'],0,'۴۰۰۰ − ۴۷۰ = ۳۵۳۰ متر مربع.']
+];
+let qi=0,qs=0;
+function showQ(){
+  const box=$('#quiz');
+  if(qi>=Q.length){
+    box.innerHTML=`<div class="big" style="font-size:28px">🏆 آزمونک تمام شد!</div><div class="big">نمره: ${fa(qs)} از ${fa(Q.length)}</div><div style="text-align:center;font-size:19px">${qs>=10?'عالی بود! تو یک هندسه‌دان واقعی هستی 🌟':qs>=7?'آفرین! کمی دیگر تمرین کن 👏':'نگران نباش، درسنامه را دوباره بخوان و دوباره امتحان کن 💪'}</div><div style="text-align:center;margin-top:12px"><button class="btn" onclick="qi=0;qs=0;showQ()">🔁 دوباره</button></div>`;
+    if(qs>=7)confetti();return;
+  }
+  const [q,o,c]=Q[qi];
+  box.innerHTML=`<div class="pbar"><i style="width:${qi/Q.length*100}%"></i></div><p style="margin:10px 0 0"><span class="tag">${fa(qi+1)}/${fa(Q.length)}</span> <b>${q}</b></p>`+
+   o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join('')+`<div id="qx" class="big" style="font-size:17px;min-height:30px"></div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(box.dataset.lock)return;box.dataset.lock=1;const i=+b.dataset.i;
+    box.querySelectorAll('.opt')[c].classList.add('ok');
+    if(i===c){qs++;addStar();$('#qx').innerHTML='🎉 درست! '+Q[qi][3]}else{b.classList.add('no');$('#qx').innerHTML='❌ '+Q[qi][3]}
+    setTimeout(()=>{delete box.dataset.lock;qi++;showQ()},2300);
+  });
+}
+showQ();
+</script>
+</body>
+</html>
